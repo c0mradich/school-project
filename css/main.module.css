@@ -1,0 +1,197 @@
+/* ================== Базовые стили страницы ================== */
+:global(body) {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #d9e9ff, #bcd4ff);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+:global(main) {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ================== Форма ================== */
+.form {
+  width: 100%;
+  max-width: 450px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px 25px;
+  box-shadow: 0 12px 25px rgba(0, 40, 90, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 35px rgba(0, 60, 120, 0.3);
+}
+
+/* ================== Контейнер инпутов ================== */
+.inputContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+/* ================== Текстовые и числовые инпуты ================== */
+.inputText {
+  width: 100%;
+  padding: 16px 12px;
+  background: #f8fbff;
+  border: 2px solid #8aaade;
+  border-radius: 10px;
+  color: #1a2a4f;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.inputText:focus {
+  border-color: #2c6dfc;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(44, 109, 252, 0.35);
+}
+
+/* ================== Плавающие лейблы ================== */
+.label {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #6c8fce;
+  font-size: 14px;
+  pointer-events: none;
+  transition: 0.3s ease all;
+}
+
+.inputText:focus + .label,
+.inputText:not(:placeholder-shown) + .label {
+  top: -10px;
+  left: 10px;
+  font-size: 12px;
+  color: #2c6dfc;
+  background: #ffffff;
+  padding: 0 6px;
+}
+
+/* ================== Кнопки ================== */
+.button {
+  padding: 16px;
+  background: linear-gradient(135deg, #4d8bff, #2c6dfc);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(50, 110, 250, 0.35);
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #3c79f8, #1f5ae0);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(40, 90, 220, 0.4);
+}
+
+/* ================== File input ================== */
+.inputFileContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputFile {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.fileLabel {
+  background: linear-gradient(135deg, #4d8bff, #2c6dfc);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  width: fit-content;
+  transition: .2s ease-in-out;
+}
+
+.fileLabel:hover {
+  background: linear-gradient(135deg, #3c79f8, #1f5ae0);
+  transform: translateY(-2px);
+}
+
+.fileName {
+  font-size: 14px;
+  color: #5b7bb8;
+  word-break: break-word;
+}
+
+/* ================== Адаптивность ================== */
+@media (max-width: 500px) {
+  .form {
+    padding: 20px 15px;
+    gap: 18px;
+  }
+
+  .inputText,
+  .button,
+  .fileLabel {
+    font-size: 15px;
+    padding: 14px;
+  }
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1b3a78;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 15px;
+  text-align: center;
+  color: #5474a8;
+  margin-top: -10px;
+}
+
+.previewList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.previewItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3f7ff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d2e0ff;
+}
+
+.previewImage {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #aac6ff;
+}
